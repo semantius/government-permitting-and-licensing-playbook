@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Government Permitting and Licensing";
 const MODULE_SLUG = "government-permitting-and-licensing";
-const KEY_ENTITIES: string[] = ["Permit","Permit Application","Contact","Parcel","Permit Type","Fee","Payment","Fee Schedule Item","Inspection","Inspection Type","Plan Review","Department","Permit Contact","Certificate of Occupancy","Occupancy Group","Code Case","Violation","Code Case Type","Code Section","Contractor","Contractor License","Planning Application","Planning Application Type","Zoning District","Business License","Business License Application","Business","Business License Type","Required Inspection","Review Requirement","Address","Violation Notice","Complaint","Payment Allocation","Invoice","License Renewal","Plan Submittal","Review Comment","Document Requirement","Submitted Document"];
+const KEY_ENTITIES: string[] = ["Applications","Permits","Addresses","Application Contacts","Contacts","Parcels","Permit Types","Fees","Payments","Fee Schedule Items","License Types","Inspections","Inspection Types","Licenses","Businesses","License Renewals","Plan Reviews","Plan Submittals","Departments","Review Comments","Certificates of Occupancy","Code Cases","Code Sections","Violations","Contractors","Document Requirements","Submitted Documents","Review Template Steps","Review Templates","Planning Cases","Planning Application Types","Zoning Districts","Conditions of Approval","Required Inspections","Complaints","Checklist Items","Checklist Results","Inspection Checklists","Invoices","Hearing Items","Hearings","Boards","Holds"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

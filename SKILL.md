@@ -4,15 +4,15 @@ description: >-
   Build a free Government Permitting and Licensing module on Semantius. Use
   for requests to build a Government Permitting and Licensing, permit
   application, building permit, business license or code enforcement system,
-  in any wording. Typical entities: Permit, Permit Application, Contact,
-  Parcel, Permit Type, Fee, Payment, Fee Schedule Item, Inspection, Inspection
-  Type, Plan Review, Department, Permit Contact, Certificate of Occupancy,
-  Occupancy Group, Code Case, Violation, Code Case Type, Code Section,
-  Contractor, Contractor License, Planning Application, Planning Application
-  Type, Zoning District, Business License, Business License Application,
-  Business, Business License Type, Required Inspection, Review Requirement.
-  Agent-first system of record: entities, relationships, roles, permissions,
-  rules and business logic, from a data model driven by metadata.
+  in any wording. Typical entities: Applications, Permits, Addresses,
+  Application Contacts, Contacts, Parcels, Permit Types, Fees, Payments, Fee
+  Schedule Items, License Types, Inspections, Inspection Types, Licenses,
+  Businesses, License Renewals, Plan Reviews, Plan Submittals, Departments,
+  Review Comments, Certificates of Occupancy, Code Cases, Code Sections,
+  Violations, Contractors, Document Requirements, Submitted Documents, Review
+  Template Steps, Review Templates. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # Government Permitting and Licensing Playbook
@@ -32,51 +32,50 @@ against the user's instance.
 
 **Core:**
 
-- Permit applications and issuance. Entities: Permit, Permit Application,
-  Contact, Parcel, Permit Type. Enums: Work Class.
-- Fees and payments. Entities: Fee, Payment, Fee Schedule Item, Permit
-  Application, Permit Type. Enums: Payment Method.
-- Inspections. Entities: Inspection, Inspection Type, Permit. Enums:
+- Permits. Entities: Applications, Permits, Addresses, Application Contacts,
+  Contacts, Parcels, Permit Types. Enums: Contact Role, Denial Reason, Work
+  Class.
+- Fees and payments. Entities: Fees, Payments, Fee Schedule Items, License
+  Types, Permit Types. Enums: Payment Method.
+- Inspections. Entities: Inspections, Inspection Types, Permits. Enums:
   Inspection Result.
-- Plan review. Entities: Plan Review, Department, Permit Application. Enums:
-  Review Discipline.
-- Several people per permit. Entities: Permit Contact, Contact, Permit
-  Application. Enums: Contact Role.
+- Licenses. Entities: Licenses, Addresses, Application Contacts,
+  Applications, Businesses, Contacts, License Types. Enums: Business
+  Structure, Contact Role, Denial Reason.
 
 **Common:**
 
-- Certificates of occupancy. Entities: Certificate of Occupancy, Inspection,
-  Occupancy Group, Permit.
-- Code enforcement cases. Entities: Code Case, Violation, Code Case Type,
-  Code Section, Contact, Inspection, Parcel.
-- Contractor registration. Entities: Contractor, Contractor License,
-  Contact. Enums: Contractor Trade.
-- Planning and zoning applications. Entities: Planning Application, Contact,
-  Parcel, Planning Application Type, Zoning District.
-- Business licensing. Entities: Business License, Business License
-  Application, Business, Business License Type, Contact, Parcel.
-- Required inspections by permit type. Entities: Required Inspection,
-  Inspection, Inspection Type, Permit Type.
-- Standard reviews by permit type. Entities: Review Requirement, Department,
-  Permit Type, Plan Review. Enums: Review Discipline.
-- Zoning checks. Entities: Zoning District, Parcel, Permit Application.
+- License renewals. Entities: License Renewals, License Types, Licenses.
+- Plan review. Entities: Plan Reviews, Plan Submittals, Departments, Review
+  Comments. Enums: Review Discipline.
+- Certificates of occupancy. Entities: Certificates of Occupancy,
+  Inspections, Permits. Enums: Construction Type.
+- Code enforcement. Entities: Code Cases, Code Sections, Violations,
+  Addresses, Contacts, Inspections, Parcels.
+- Application reviews. Entities: Plan Reviews, Departments.
+- Contractor registration. Entities: Contractors, Contacts. Enums:
+  Contractor Trade.
+- Required documents. Entities: Document Requirements, Submitted Documents,
+  License Types, Permit Types. Enums: Document Type.
+- Review templates. Entities: Review Template Steps, Departments, License
+  Types, Permit Types, Plan Reviews, Review Templates. Enums: Review
+  Discipline.
 
 **Also available:**
 
-- Addresses and units per parcel. Entities: Address, Parcel, Permit
-  Application.
-- Violation notices. Entities: Code Case, Contact, Violation, Violation
-  Notice.
-- Complaints. Entities: Complaint, Code Case, Contact, Parcel. Enums:
-  Complaint Type.
-- Payments across several fees. Entities: Fee, Payment, Payment Allocation.
-- Fee invoices. Entities: Invoice, Contact, Fee, Payment.
-- License renewals. Entities: License Renewal, Business, Business License,
-  Business License Type.
-- Plan corrections and resubmittals. Entities: Plan Submittal, Review
-  Comment, Permit Application, Plan Review.
-- Required documents checklist. Entities: Document Requirement, Submitted
-  Document, Permit Application, Permit Type. Enums: Document Type.
+- Planning cases. Entities: Planning Cases, Contacts, Parcels, Planning
+  Application Types, Zoning Districts.
+- Conditions of approval. Entities: Conditions of Approval, Permits.
+- Required inspections. Entities: Required Inspections, Inspection Types,
+  Inspections, Permit Types.
+- Complaints. Entities: Complaints, Addresses, Code Cases, Contacts. Enums:
+  Complaint Category.
+- Inspection checklists. Entities: Checklist Items, Checklist Results,
+  Inspection Checklists, Inspection Types, Inspections.
+- Invoices. Entities: Invoices, Fees, Payments.
+- Public hearings. Entities: Hearing Items, Hearings, Boards, Planning
+  Cases.
+- Holds. Entities: Holds, Parcels. Enums: Hold Reason.
 
 **On request:**
 
@@ -85,82 +84,66 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Fees based on construction value. Entities: Construction Valuation Rate,
-  Fee, Fee Schedule Item, Occupancy Group, Permit Application.
-- Business activity codes. Entities: Business, Business Activity.
-- Conditions of approval. Entities: Condition of Approval, Permit,
-  Planning Application.
-- Fixture-based fees. Entities: Fee, Fixture Type, Permit Application,
-  Permit Fixture.
-- Holds. Entities: Contact, Hold, Parcel.
-- Inspection checklists. Entities: Checklist Item, Checklist Result,
-  Inspection, Inspection Checklist, Inspection Type.
-- License reviews by department. Entities: Business, Business License
-  Application, Department, License Review.
-- Permit revisions. Entities: Permit, Permit Revision.
-- Reusable workflow templates. Entities: Department, Permit Type, Review
-  Requirement, Workflow Template.
-- Citations and fines. Entities: Citation, Code Case, Code Section,
-  Contact, Violation.
-- Insurance certificates. Entities: Business, Contractor, Insurance
-  Certificate.
-- Public hearings. Entities: Hearing Body, Hearing Item, Planning
-  Application, Public Hearing.
-- Permit extensions. Entities: Permit, Permit Extension.
-- Bonds and deposits. Entities: Bond, Permit.
-- Development projects. Entities: Development Project, Permit, Permit
-  Application, Planning Application.
-- Fee refunds. Entities: Fee, Payment, Refund.
-- Inspection corrections. Entities: Inspection, Inspection Correction.
-- Rental property registration. Entities: Contact, Parcel, Rental
-  Registration.
-- Several properties per application. Entities: Application Property,
-  Parcel, Permit Application.
-- Special event permits. Entities: Contact, Permit Application, Special
-  Event.
-- Standard conditions library. Entities: Condition of Approval, Standard
-  Condition.
-- Standard corrections library. Entities: Plan Review, Review Comment,
-  Standard Correction.
-- Stop work orders. Entities: Parcel, Permit, Stop Work Order.
-- Floodplain development records. Entities: Elevation Certificate, Flood
-  Zone, Parcel, Permit.
-- Recurring inspections. Entities: Business, Inspection, Inspection
-  Schedule, Inspection Type, Parcel.
-- Inspection areas. Entities: Inspection, Inspection Area.
-- Outside agency referrals. Entities: Agency Referral, Outside Agency,
-  Permit Application.
-- Pre-application meetings. Entities: Contact, Parcel, Pre-Application
-  Meeting.
-- Valuation by building part. Entities: Construction Valuation,
-  Construction Valuation Rate, Occupancy Group, Permit Application.
-- Abatement and property liens. Entities: Abatement, Code Case, Parcel,
-  Property Lien.
-- Construction stormwater control. Entities: Erosion Control Plan,
-  Inspection, Permit.
-- Floodplain reviews. Entities: Flood Zone, Floodplain Review, Parcel,
-  Permit.
-- Model home plans. Entities: Model Home Plan, Permit Application.
-- Outside review and inspection firms. Entities: Inspection, Plan Review,
-  Third-Party Firm.
-- Public notices. Entities: Contact, Notice Recipient, Planning
-  Application, Public Hearing, Public Notice.
-- Occupational licensing. Entities: Contact, Occupational License,
-  Occupational License Application, Occupational License Type.
-- Prepaid accounts. Entities: Contact, Fee, Prepaid Account, Prepaid
-  Account Entry.
-- Appeals. Entities: Appeal, Contact.
-- License suspensions and revocations. Entities: Business License, License
-  Action.
-- Pet licensing. Entities: Contact, Pet, Pet License.
-- Public comments. Entities: Contact, Planning Application, Public
-  Comment.
-- Staff time charged to applicants. Entities: Employee, Fee, Permit
-  Application, Time Entry.
-- Continuing education. Entities: Contact, Continuing Education Record,
-  Occupational License.
-- License exams. Entities: Contact, Exam Result, Occupational License
-  Application, Occupational License Type.
+- Contractor insurance and bonds. Entities: Contractors, Insurance
+  Certificates.
+- Permit revisions. Entities: Permit Revisions, Permits.
+- Citations. Entities: Citations, Code Cases, Code Sections, Fees,
+  Payments, Violations.
+- Construction valuation. Entities: Fees, Occupancy Classifications,
+  Valuation Items, Valuation Rates.
+- Refunds. Entities: Fees, Payments, Refunds.
+- Inspection corrections. Entities: Inspection Corrections, Inspections.
+- Standard comments. Entities: Review Comments, Standard Comments.
+- Custom application questions. Entities: Application Answers, Application
+  Questions, Applications, License Types, Permit Types.
+- Fee templates. Entities: Fee Schedule Items, Fee Template Items, Fee
+  Templates, Fees, License Types, Permit Types.
+- Permit extensions. Entities: Permit Extensions, Permits.
+- Pre-application meetings. Entities: Contacts, Pre-application Meetings.
+- Projects. Entities: Permits, Planning Cases, Projects.
+- Public notices. Entities: Hearings, Notice Recipients, Parcels, Planning
+  Cases, Public Notices.
+- Violation notices. Entities: Code Cases, Violation Notices, Violations.
+- Performance bonds. Entities: Performance Bonds, Permits.
+- Recurring inspections. Entities: Inspection Schedules, Inspection Types,
+  Inspections.
+- Standard conditions. Entities: Conditions of Approval, Standard
+  Conditions.
+- Abatements. Entities: Abatements, Code Cases, Fees, Parcels, Violations.
+- Rental registrations. Entities: Addresses, Contacts, Rental
+  Registrations.
+- Elevation certificates. Entities: Elevation Certificates, Parcels,
+  Permits.
+- Stop work orders. Entities: Permits, Stop Work Orders.
+- Inspection areas. Entities: Inspection Areas, Inspections.
+- Business activity codes. Entities: Business Activity Codes, Businesses.
+- Payment allocation. Entities: Fees, Payment Allocations, Payments.
+- Special events. Entities: Addresses, Contacts, Permits, Special Events.
+- Subcontractors on permits. Entities: Contractors, Permit Contractors,
+  Permits.
+- Appeals. Entities: Appeals, Planning Cases.
+- Disciplinary actions. Entities: Disciplinary Actions, Licenses.
+- Background checks. Entities: Applications, Background Checks, Contacts.
+- Animal licenses. Entities: Animals, Contacts, Licenses.
+- Staff time billing. Entities: Fees, Time Entries.
+- Street closures. Entities: Permits, Street Closures.
+- Deposit accounts. Entities: Contacts, Deposit Accounts, Fees, Payments,
+  Trust Account Transactions.
+- Public comments. Entities: Planning Cases, Public Comments.
+- Liens. Entities: Code Cases, Liens, Parcels.
+- Vacant property registrations. Entities: Addresses, Contacts, Vacant
+  Property Registrations.
+- Buildings on a property. Entities: Buildings, Parcels.
+- Gross receipts declarations. Entities: Businesses, Fee Schedule Items,
+  Fees, Gross Receipts Declarations, Licenses.
+- Insurance certificates. Entities: Businesses, Insurance Certificates,
+  Licenses.
+- Continuing education. Entities: Contacts, Continuing Education Credits,
+  Licenses.
+- License exams. Entities: Contacts, Exam Results, License Types.
+- Billing rates. Entities: Billing Rates, Fees, Time Entries.
+- Exam scheduling. Entities: Contacts, Exam Results, Exams, License Types.
+- Inspectors. Entities: Inspectors.
 
 **Related domains:**
 
@@ -169,34 +152,90 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Finance and accounting (Contact, Department, Employee)
-- GIS and land records (Address, Parcel, Zoning District)
-- Property assessment and tax (Address, Parcel, Zoning District)
-- Municipal court (Contact)
-- Citizen service requests (Address, Contact, Department, Parcel)
-- Public meeting management (Hearing Body)
-- Business tax collection (Parcel)
-- Public works asset management (Employee, Parcel)
-- Public records requests (Hearing Body)
-- Environmental Health
+- Government Accounting (Departments, Parcels)
+- GIS and land records (Addresses, Parcels)
+- Property assessment (Addresses, Parcels)
+- Municipal court
+- Public records requests
+- Public works asset management (Addresses, Departments, Parcels)
+- Citizen service requests (Addresses, Departments)
+- Environmental health
 
-Similar products: Accela Civic Platform, Cloudpermit, OpenGov Permitting &
-Licensing, Tyler Enterprise Permitting & Licensing, SmartGov, Citizenserve,
-CentralSquare Community Development, GovPilot, iWorQ.
+Similar products: Accela, OpenGov Permitting & Licensing, Tyler Enterprise
+Permitting & Licensing, Cloudpermit, GovPilot, Granicus SmartGov, iWorQ,
+Citizenserve.
 
 **Notes (modeling facts the build applies):**
 
-- Fee belongs to the application, license or renewal it is charged for, not
-  only to a permit application.
-- Permit Application and Planning Application record the date the applicant
-  was told the application is incomplete and the reason for a denial
-  (wireless facility siting rules).
-- Business License Application records the eligibility status of an
-  applicant who is an individual (public benefits law).
-- Permit records the flood zone and the lowest floor elevation of a building
-  in a flood hazard area (flood insurance program rules).
-- Permit Application records the workers' compensation proof or exemption
-  (state building permit law, such as California's).
+- Application records the dates it was found incomplete and complete
+  (wireless siting rule and state permit deadline laws).
+- Application records the written reasons for a denial (wireless siting
+  law).
+- Application records the Social Security number of a person applying for an
+  occupational license (child support law).
+- Application records whether a person applying for a professional or
+  commercial license has an eligible immigration status (federal public
+  benefits law).
+- Application records the proof of workers' compensation coverage or the
+  exemption (state workers' compensation laws).
+- Permit records the flood zone and the lowest floor elevation of the
+  building (flood insurance rules).
+- Permit records the area of land disturbed (stormwater rule).
+- License records the dates of the notice and the hearing before a
+  suspension or revocation (due process).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Online card and bank payments (Fees, Payments): Take fee payments online
+  through a payment processor and record the result.
+- Address and parcel sync from the map system (Addresses, Parcels): Bring
+  in parcels, addresses and owners from the GIS or assessor system on a
+  schedule.
+- Applicant portal (Applications, Licenses, Permits, Submitted Documents):
+  Let the public apply, upload plans, pay and follow the status on a website
+  outside the staff system.
+- Plan markup (Plan Submittals, Review Comments): Open plan files in a
+  tool that measures, marks up and compares versions.
+- Payments sent to accounting (Fee Schedule Items, Payments): Send daily
+  payments and refunds by account code to the finance system.
+- Automatic expiration (Licenses, Permits): Set permits and licenses to
+  expired by schedule when their date passes.
+- Map of permits and cases (Code Cases, Parcels, Permits): Show permits,
+  cases and inspections on a map.
+- Offline inspections (Inspections): Let inspectors record results on a
+  mobile device without a connection and sync later.
+- Yearly renewal run (Fees, License Renewals, Licenses): Create renewals
+  and their fees for all licenses that expire and add late fees after the
+  deadline, on a schedule.
+- Inspection route planning (Inspections): Put the day's inspections in
+  driving order on a map.
+- Document archiving in Laserfiche (Permits, Submitted Documents): Send
+  finished permit files to the government's document archive for retention.
+- Contractor license check with the state (Contractors): Look up a
+  contractor's license status at the state licensing board.
+- Mailing list of nearby owners (Parcels): Pull the owners within a set
+  distance of a parcel from the map for a public notice.
+- Permit transfer to the property assessor (Permits): Send issued permits
+  and certificates of occupancy to the property assessment system.
+- Automatic plan check (Permits, Submitted Documents): Read the submitted
+  plans and forms with AI and point out what is missing before staff review.
+- Inspection requests by text message or phone (Inspections): Let
+  contractors request inspections and hear results through an automated
+  phone or text message service.
+- Automatic late fees (Fees, License Renewals): Add a penalty by a
+  scheduled run when a renewal or fee is overdue.
+- Building code lookup (Code Sections, Review Comments): Look up the
+  current code section text in the International Code Council's service.
+- Solar permit check through SolarAPP+ (Permits): Send a residential solar
+  application to SolarAPP+ and take back its automatic code check.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -270,20 +309,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Fees based on construction value, Business activity codes, Conditions of
-   approval, Fixture-based fees, Holds and 39 more. Just ask if you want to
-   see the full list." This is information, not a question.
+   Contractor insurance and bonds, Permit revisions, Citations, Construction
+   valuation, Refunds and 39 more. Just ask if you want to see the full
+   list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Certificates of occupancy, Code
-   enforcement cases, Contractor registration, Planning and zoning
-   applications, Business licensing, Required inspections by permit type,
-   Standard reviews by permit type, Zoning checks), and apply any feature
-   choices already named in the request. Also available features (Addresses
-   and units per parcel, Violation notices, Complaints, Payments across
-   several fees, Fee invoices, License renewals, Plan corrections and
-   resubmittals, Required documents checklist) are included only when the
-   request or questionnaire chooses them.
+   core features and the common features (License renewals, Plan review,
+   Certificates of occupancy, Code enforcement, Application reviews,
+   Contractor registration, Required documents, Review templates), and apply
+   any feature choices already named in the request. Also available features
+   (Planning cases, Conditions of approval, Required inspections,
+   Complaints, Inspection checklists, Invoices, Public hearings, Holds) are
+   included only when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -318,3 +355,21 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `government-permitting-and-licensing-automations-requirements.md` with
+   the implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
